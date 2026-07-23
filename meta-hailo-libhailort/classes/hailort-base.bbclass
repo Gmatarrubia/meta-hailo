@@ -2,8 +2,8 @@ DESCRIPTION = "Base class to compile libhailort component"
 
 inherit cmake
 
-LIB_SRC_DIR = "${WORKDIR}/lib/"
-BIN_SRC_DIR = "${WORKDIR}/bin/"
+LIB_SRC_DIR = "${UNPACKDIR}/lib/"
+BIN_SRC_DIR = "${UNPACKDIR}/bin/"
 
 OECMAKE_GENERATOR = "Unix Makefiles"
 HAILORT_BUILD_TYPE = "Release"
@@ -14,6 +14,7 @@ EXTRA_OECMAKE =  "-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${LIB_SRC_DIR} \
 
 EXTRA_OECMAKE:append = "-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=OFF "
 EXTRA_OECMAKE:append = "-DFETCHCONTENT_FULLY_DISCONNECTED=OFF "
+EXTRA_OECMAKE:append = "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
 
 python enable_network() {
     # Set the network flag to 1 as long as the build isn't offline.
@@ -46,7 +47,7 @@ python do_prepare_hailort_external_dependencies() {
         bb.note('Skipping do_prepare_hailort_external_dependencies (HAILORT_OFFLINE_BUILD_USE_EXISTING_TAR is set)')
         return
 
-    temp_directory = d.getVar('WORKDIR') + '/temp_prepare_externals'
+    temp_directory = d.getVar('UNPACKDIR') + '/temp_prepare_externals'
     # Unpack the sources into a temp dir
     try:
         fetcher = bb.fetch2.Fetch([d.getVar('SRC_URI')], d)
