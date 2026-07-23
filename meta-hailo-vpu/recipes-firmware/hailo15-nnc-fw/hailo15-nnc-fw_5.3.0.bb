@@ -12,9 +12,9 @@ SRC_URI[fw_hailo15.sha256sum] = "7f729ac7023b281edc067794e9eceda938dfe67e6e3d272
 SRC_URI[fw_hailo15l.sha256sum] = "a067d290db0c89fc4af1e1e9334c1ea9d0d96fcbd3d7cffba4c8f5c7e14acffe"
 
 LICENSE = "LICENSE"
-LIC_FILES_CHKSUM = "file://${WORKDIR}/${LICENSE_FILE};md5=263ee034adc02556d59ab1ebdaea2cda"
+LIC_FILES_CHKSUM = "file://${UNPACKDIR}/${LICENSE_FILE};md5=263ee034adc02556d59ab1ebdaea2cda"
 
-FW_PATH = "${WORKDIR}/${FW}"
+FW_PATH = "${UNPACKDIR}/${FW}"
 
 do_install() {
 	# Stores hailo15_nnc_fw.bin in the rootfs under /lib/firmware/hailo

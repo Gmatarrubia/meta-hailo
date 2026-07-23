@@ -11,7 +11,7 @@ SRCREV = "45e5fc53c6922fd6985febfc09399653497a2082"
 
 inherit module
 
-S = "${WORKDIR}/git/linux/pci_ep"
+S = "${UNPACKDIR}/git/linux/pci_ep"
 
 EXTRA_OEMAKE += "KERNEL_DIR=${STAGING_KERNEL_DIR}"
 MAKE_TARGETS = "all"

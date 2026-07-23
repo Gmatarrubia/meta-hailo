@@ -8,8 +8,6 @@ LIC_FILES_CHKSUM = "file://hailort/LICENSE;md5=800c77403398cedcbbbcd86d37f5e0ff 
 SRC_URI = "git://git@github.com/hailo-ai/hailort.git;protocol=https;branch=master"
 SRCREV = "d503417f2a0db186a838390fb08690c4ea0f415e"
 
-S = "${WORKDIR}/git"
-
 inherit hailort-base
 OECMAKE_TARGET_COMPILE = "libhailort"
 HAILORT_INCLUDE_STAGING_DIR = "${D}${includedir}"
@@ -20,7 +18,7 @@ do_install:append() {
   install -d ${D}${libdir}
   install -m 0755 ${LIB_SRC_DIR}/libhailort.so.${PV} ${D}${libdir}
   ln -s -r ${D}${libdir}/libhailort.so.${PV} ${D}${libdir}/libhailort.so
-  
+
   install -d ${HAILORT_INCLUDE_STAGING_DIR}
   cp -r ${S}/hailort/libhailort/include/* ${HAILORT_INCLUDE_STAGING_DIR}/
 
